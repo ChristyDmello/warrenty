@@ -13,12 +13,34 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
+            $table->integer('group_id')->nullable();
+            $table->string('username', 100)->nullable();
+            $table->string('password', 64)->nullable();
+            $table->string('title', 45)->nullable();
+            $table->text('firstname')->nullable();
+            $table->string('middlename', 45)->nullable();
+            $table->string('lastname', 45)->nullable();
+            $table->string('gender', 45)->nullable();
+            $table->date('date_of_birth')->nullable();
+            $table->string('email', 45)->nullable();
+            $table->string('mobile', 45)->nullable();
+            $table->string('telephone', 45)->nullable();
+            $table->string('avatar', 255)->nullable();
+            $table->text('avatar_path')->nullable();
+            $table->tinyInteger('login_attempt')->nullable();
+            $table->dateTime('last_login')->nullable();
+            $table->string('activation', 50)->nullable();
+            $table->tinyInteger('email_verified')->nullable();
+            $table->tinyInteger('sms_verified')->nullable();
             $table->rememberToken();
-            $table->timestamps();
+            $table->tinyInteger('is_active')->nullable();
+            $table->integer('activated_by')->nullable();
+            $table->bigInteger('last_activity')->nullable();
+            $table->integer('created_by')->nullable();
+            $table->integer('updated_by')->nullable();
+            $table->dateTime('created_at')->useCurrent();
+            $table->dateTime('updated_at')->useCurrent()->useCurrentOnUpdate();
+            $table->string('device_token', 200)->nullable();
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
