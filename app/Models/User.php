@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Str;
 
 #[Fillable([
     'group_id',
@@ -83,7 +84,9 @@ class User extends Authenticatable
             $this->lastname,
         ])));
 
-        return $fullName !== '' ? $fullName : ($this->username ?? 'User');
+        $displayName = $fullName !== '' ? $fullName : ($this->username ?? 'User');
+
+        return Str::of($displayName)->squish()->title()->toString();
     }
 
     public function getGroupLabelAttribute(): string

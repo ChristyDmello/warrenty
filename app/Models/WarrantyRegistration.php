@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class WarrantyRegistration extends Model
 {
@@ -37,5 +38,10 @@ class WarrantyRegistration extends Model
     public function dealer()
     {
         return $this->belongsTo(User::class, 'dealer_id');
+    }
+
+    public function getCustomerNameAttribute(?string $value): string
+    {
+        return Str::of($value ?? '')->squish()->title()->toString();
     }
 }

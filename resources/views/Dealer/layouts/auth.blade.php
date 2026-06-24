@@ -3,24 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Dealer Access') | WarrantyPlus</title>
+    <title>@yield('title', 'Dealer Access')</title>
+    <link rel="icon" type="image/png" href="{{ asset('logo/paperlogo.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <style>
         :root {
-            --primary: #0f1f3d;
-            --primary-light: #1a3560;
-            --accent: #3b82f6;
-            --accent-light: #60a5fa;
+            --primary: #2f3640;
+            --primary-light: #4b5563;
+            --accent: #ef4444;
+            --accent-light: #f87171;
             --gold: #f59e0b;
-            --text-dark: #0f172a;
-            --text-body: #475569;
-            --bg-soft: #eef4ff;
+            --text-dark: #111827;
+            --text-body: #4b5563;
+            --bg-soft: #f7f7f8;
             --panel: rgba(255, 255, 255, 0.88);
-            --border: rgba(15, 31, 61, 0.10);
-            --shadow: 0 24px 80px rgba(15, 23, 42, 0.14);
+            --border: rgba(55, 65, 81, 0.12);
+            --shadow: 0 24px 80px rgba(17, 24, 39, 0.14);
             --radius: 28px;
         }
 
@@ -31,9 +32,9 @@
             font-family: 'Inter', sans-serif;
             color: var(--text-dark);
             background:
-                radial-gradient(circle at top left, rgba(59, 130, 246, 0.18), transparent 30%),
-                radial-gradient(circle at bottom right, rgba(245, 158, 11, 0.14), transparent 28%),
-                linear-gradient(135deg, #eff6ff 0%, #ffffff 40%, #eef2ff 100%);
+                radial-gradient(circle at top left, rgba(239, 68, 68, 0.14), transparent 28%),
+                radial-gradient(circle at bottom right, rgba(245, 158, 11, 0.10), transparent 24%),
+                linear-gradient(135deg, #f9fafb 0%, #ffffff 42%, #f4f4f5 100%);
         }
 
         a { color: inherit; text-decoration: none; }
@@ -47,19 +48,12 @@
         .topbar {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            margin-bottom: 28px;
+            justify-content: center;
+            margin-bottom: 20px;
         }
 
         .brand {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.45rem;
-            font-weight: 800;
-            color: var(--primary);
+            display: none;
         }
 
         .brand-icon {
@@ -68,18 +62,17 @@
             border-radius: 14px;
             display: grid;
             place-items: center;
-            background: linear-gradient(135deg, var(--primary), var(--primary-light));
-            color: #fff;
-            box-shadow: 0 10px 30px rgba(15, 31, 61, 0.22);
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(15, 31, 61, 0.12);
+            overflow: hidden;
+            border: 1px solid rgba(15, 31, 61, 0.10);
         }
 
-        .toplink {
-            padding: 11px 18px;
-            border: 1px solid var(--border);
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.72);
-            color: var(--primary);
-            font-weight: 600;
+        .brand-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 6px;
         }
 
         .card {
@@ -95,7 +88,9 @@
 
         .hero {
             padding: 52px;
-            background: linear-gradient(145deg, rgba(15, 31, 61, 0.97), rgba(26, 53, 96, 0.93));
+            background:
+                radial-gradient(circle at bottom left, rgba(239, 68, 68, 0.16), transparent 20%),
+                linear-gradient(145deg, rgba(31, 41, 55, 0.98), rgba(55, 65, 81, 0.96));
             color: #fff;
             position: relative;
         }
@@ -106,7 +101,53 @@
             inset: auto auto -70px -40px;
             width: 220px;
             height: 220px;
-            background: radial-gradient(circle, rgba(96, 165, 250, 0.45), transparent 65%);
+            background: radial-gradient(circle, rgba(239, 68, 68, 0.22), transparent 65%);
+        }
+
+        .hero-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .hero-brand-icon {
+            width: 84px;
+            height: 84px;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.96);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            overflow: hidden;
+        }
+
+        .hero-brand-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 10px;
+        }
+
+        .hero-brand-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .hero-brand-copy strong {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.55rem;
+            letter-spacing: 0.02em;
+        }
+
+        .hero-brand-copy span {
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 0.92rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
         }
 
         .hero-badge {
@@ -115,8 +156,8 @@
             gap: 8px;
             padding: 8px 14px;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.10);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             font-size: 0.82rem;
             font-weight: 700;
             letter-spacing: 0.04em;
@@ -175,24 +216,75 @@
             line-height: 1.7;
         }
 
-        .flash,
-        .error-box {
-            margin-bottom: 18px;
-            padding: 14px 16px;
-            border-radius: 16px;
-            font-size: 0.95rem;
+        .toast-stack {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            display: grid;
+            gap: 12px;
+            z-index: 2500;
+            pointer-events: none;
         }
 
-        .flash {
-            background: rgba(34, 197, 94, 0.10);
+        .toast {
+            min-width: 300px;
+            max-width: 420px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px 18px;
+            border-radius: 18px;
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+            backdrop-filter: blur(14px);
+            transform: translateY(-10px);
+            opacity: 0;
+            animation: toastIn 0.28s ease forwards;
+        }
+
+        .toast.success {
+            border-color: rgba(134, 239, 172, 0.7);
+            background: rgba(240, 253, 244, 0.98);
             color: #166534;
-            border: 1px solid rgba(34, 197, 94, 0.18);
         }
 
-        .error-box {
-            background: rgba(239, 68, 68, 0.10);
+        .toast.error {
+            border-color: rgba(252, 165, 165, 0.7);
+            background: rgba(254, 242, 242, 0.98);
             color: #991b1b;
-            border: 1px solid rgba(239, 68, 68, 0.18);
+        }
+
+        .toast-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .toast-body {
+            display: grid;
+            gap: 4px;
+        }
+
+        .toast-title {
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .toast-message {
+            font-size: 0.94rem;
+            line-height: 1.5;
+        }
+
+        .toast-hide {
+            animation: toastOut 0.28s ease forwards;
         }
 
         form { display: grid; gap: 18px; }
@@ -224,8 +316,8 @@
         }
 
         .field input:focus {
-            border-color: rgba(59, 130, 246, 0.45);
-            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+            border-color: rgba(239, 68, 68, 0.34);
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.10);
         }
 
         .field-error {
@@ -253,12 +345,12 @@
             padding: 15px 20px;
             border: 0;
             border-radius: 18px;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
+            background: linear-gradient(135deg, var(--primary), #1f2937 32%, var(--accent));
             color: #fff;
             font-size: 1rem;
             font-weight: 700;
             cursor: pointer;
-            box-shadow: 0 16px 36px rgba(15, 31, 61, 0.18);
+            box-shadow: 0 16px 36px rgba(17, 24, 39, 0.18);
         }
 
         .switch-text {
@@ -279,9 +371,25 @@
             text-align: center;
         }
 
+        @keyframes toastIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes toastOut {
+            to {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+        }
+
         @media (max-width: 900px) {
             .card { grid-template-columns: 1fr; }
             .hero, .panel { padding: 34px 24px; }
+            .hero-brand { margin-bottom: 18px; }
+            .hero-brand-icon { width: 72px; height: 72px; }
         }
 
         @media (max-width: 640px) {
@@ -289,22 +397,53 @@
             .topbar { flex-direction: column; align-items: flex-start; }
             .grid { grid-template-columns: 1fr; }
             .panel h2 { font-size: 1.7rem; }
+            .toast-stack { left: 16px; right: 16px; top: 16px; }
+            .toast { min-width: 0; max-width: none; width: 100%; }
         }
     </style>
 </head>
 <body>
+    @if (session('message') || session('error'))
+        <div class="toast-stack">
+            @if (session('message'))
+                <div class="toast success" data-toast>
+                    <div class="toast-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="toast-body">
+                        <div class="toast-title">Success</div>
+                        <div class="toast-message">{{ session('message') }}</div>
+                    </div>
+                </div>
+            @endif
+
+            @if (session('error'))
+                <div class="toast error" data-toast>
+                    <div class="toast-icon"><i class="fas fa-circle-exclamation"></i></div>
+                    <div class="toast-body">
+                        <div class="toast-title">Error</div>
+                        <div class="toast-message">{{ session('error') }}</div>
+                    </div>
+                </div>
+            @endif
+        </div>
+    @endif
     <div class="shell">
         <div class="topbar">
             <a href="{{ route('dealer.home') }}" class="brand">
-                <span class="brand-icon"><i class="fas fa-shield-alt"></i></span>
-                <span>WarrantyPlus</span>
+                <span class="brand-icon"><img src="{{ asset('logo/paperlogo.png') }}" alt="Paperlam"></span>
             </a>
-            <a href="{{ route('dealer.home') }}" class="toplink">Back to Home</a>
         </div>
 
         <div class="card">
             <div class="hero">
-                <div class="hero-badge"><i class="fas fa-bolt"></i> Dealer Network</div>
+                <div class="hero-brand">
+                    <div class="hero-brand-icon">
+                        <img src="{{ asset('logo/paperlogo.png') }}" alt="Paperlam">
+                    </div>
+                    <div class="hero-brand-copy">
+                        <strong>Paperlam</strong>
+                        <span>Dealer Access</span>
+                    </div>
+                </div>
                 <h1>@yield('hero_title')</h1>
                 <p>@yield('hero_text')</p>
 
@@ -319,17 +458,19 @@
                 <h2>@yield('heading')</h2>
                 <p class="panel-copy">@yield('copy')</p>
 
-                @if (session('message'))
-                    <div class="flash">{{ session('message') }}</div>
-                @endif
-
-                @if (session('error'))
-                    <div class="error-box">{{ session('error') }}</div>
-                @endif
-
                 @yield('content')
             </div>
         </div>
     </div>
+    <script>
+        document.querySelectorAll('[data-toast]').forEach(function (toast) {
+            setTimeout(function () {
+                toast.classList.add('toast-hide');
+                setTimeout(function () {
+                    toast.remove();
+                }, 280);
+            }, 4200);
+        });
+    </script>
 </body>
 </html>

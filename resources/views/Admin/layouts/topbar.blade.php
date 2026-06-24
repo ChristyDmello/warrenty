@@ -1,27 +1,53 @@
+@php
+    $currentRoute = request()->route()?->getName();
+    $titleMap = [
+        'admin.dashboard' => ['Dashboard', 'overview'],
+        'admin.dealers' => ['Dealers', 'approval and management'],
+        'admin.employees' => ['Employees', 'permissions and management'],
+        'admin.warranties' => ['Warranties', 'approval and review'],
+        'admin.notifications' => ['Notifications', 'pending approvals'],
+        'admin.profile' => ['Profile', 'account settings'],
+    ];
+    [$resolvedTitle, $resolvedSubtitle] = $titleMap[$currentRoute] ?? ['Admin Panel', 'workspace'];
+    $notificationCount = \App\Models\User::query()
+        ->where('group_id', 3)
+        ->where(function ($query): void {
+            $query->where('activation', 'pending')
+                ->orWhere(function ($fallbackQuery): void {
+                    $fallbackQuery->where(function ($emptyQuery): void {
+                        $emptyQuery->whereNull('activation')
+                            ->orWhere('activation', '');
+                    })->where(function ($inactiveQuery): void {
+                        $inactiveQuery->whereNull('is_active')
+                            ->orWhere('is_active', 0);
+                    });
+                });
+        })->count() + \App\Models\WarrantyRegistration::query()->where('status', 'pending')->count();
+@endphp
+
 <header class="topbar">
     <div class="topbar-left">
         <button class="toggle-btn" id="sidebarToggle" aria-label="Toggle sidebar">
             <i class="fas fa-bars"></i>
         </button>
-        <div class="page-title">{{ $pageTitle ?? 'Dashboard' }} <span>/ {{ $pageSubtitle ?? 'overview' }}</span></div>
+        <div class="page-title">{{ $pageTitle ?? $resolvedTitle }} <span>/ {{ $pageSubtitle ?? $resolvedSubtitle }}</span></div>
     </div>
 
     <div class="topbar-right">
-        <div class="search-box">
-            <i class="fas fa-search"></i>
-            <input type="text" placeholder="Search anything..." aria-label="Search" />
-        </div>
         <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle theme">
             <i class="fas fa-moon" id="themeIcon"></i>
         </button>
-        <button class="icon-btn" aria-label="Notifications">
+        <a href="{{ route('admin.notifications') }}" class="icon-btn" aria-label="Notifications" style="text-decoration:none;">
             <i class="fas fa-bell"></i>
-            <span class="dot"></span>
-        </button>
-        <button type="button" class="logout-btn" wire:click="logout" wire:loading.attr="disabled">
-            <span wire:loading.remove wire:target="logout">Logout</span>
-            <span wire:loading wire:target="logout">Logging out...</span>
-        </button>
-        <img src="{{ ($admin ?? auth()->user())?->avatar_path ? Storage::url(($admin ?? auth()->user())->avatar_path) : 'https://i.pravatar.cc/80?img=12' }}" alt="Avatar" class="avatar" />
+            @if ($notificationCount > 0)
+                <span class="dot"></span>
+            @endif
+        </a>
+        <form method="POST" action="{{ route('admin.logout') }}">
+            @csrf
+            <button type="submit" class="logout-btn" aria-label="Logout">
+                <i class="fas fa-right-from-bracket"></i>
+            </button>
+        </form>
     </div>
 </header>

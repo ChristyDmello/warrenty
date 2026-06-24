@@ -4,9 +4,7 @@ namespace App\Livewire\Admin\Dealers;
 
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Validation\Rule;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
@@ -16,42 +14,9 @@ class Index extends Component
     public string $activeTab = 'all';
 
     public string $search = '';
-
-    public ?int $selectedDealerId = null;
-
-    public string $panelMode = 'details';
-
-    public string $title = '';
-
-    public string $firstname = '';
-
-    public string $middlename = '';
-
-    public string $lastname = '';
-
-    public string $username = '';
-
-    public string $email = '';
-
-    public string $mobile = '';
-
-    public string $telephone = '';
-
-    public ?string $gender = null;
-
-    public ?string $date_of_birth = null;
-
-    public function mount(): void
-    {
-        $firstDealerId = User::query()
-            ->where('group_id', 3)
-            ->orderByDesc('id')
-            ->value('id');
-
-        if ($firstDealerId) {
-            $this->loadDealer((int) $firstDealerId, 'details');
-        }
-    }
+    public string $dateFrom = '';
+    public string $dateTo = '';
+    public string $sort = 'desc';
 
     public function setTab(string $tab): void
     {
@@ -60,92 +25,11 @@ class Index extends Component
         }
     }
 
-    public function viewDealer(int $dealerId): void
-    {
-        $this->loadDealer($dealerId, 'details');
-    }
-
-    public function editDealer(int $dealerId): void
-    {
-        $this->loadDealer($dealerId, 'edit');
-    }
-
-    public function approveDealer(int $dealerId): void
-    {
-        $dealer = $this->findDealerOrFail($dealerId);
-        $adminId = Auth::id();
-
-        $dealer->update([
-            'is_active' => 1,
-            'activation' => 'approved',
-            'activated_by' => $adminId,
-            'updated_by' => $adminId,
-        ]);
-
-        $this->loadDealer($dealerId, $this->selectedDealerId === $dealerId ? $this->panelMode : 'details');
-        session()->flash('message', 'Dealer approved successfully.');
-    }
-
-    public function rejectDealer(int $dealerId): void
-    {
-        $dealer = $this->findDealerOrFail($dealerId);
-        $adminId = Auth::id();
-
-        $dealer->update([
-            'is_active' => 0,
-            'activation' => 'rejected',
-            'updated_by' => $adminId,
-        ]);
-
-        $this->loadDealer($dealerId, $this->selectedDealerId === $dealerId ? $this->panelMode : 'details');
-        session()->flash('message', 'Dealer rejected successfully.');
-    }
-
-    public function markPending(int $dealerId): void
-    {
-        $dealer = $this->findDealerOrFail($dealerId);
-        $adminId = Auth::id();
-
-        $dealer->update([
-            'is_active' => 0,
-            'activation' => 'pending',
-            'updated_by' => $adminId,
-        ]);
-
-        $this->loadDealer($dealerId, $this->selectedDealerId === $dealerId ? $this->panelMode : 'details');
-        session()->flash('message', 'Dealer moved to pending.');
-    }
-
-    public function saveDealer(): void
-    {
-        $dealer = $this->findDealerOrFail((int) $this->selectedDealerId);
-        $adminId = Auth::id();
-
-        $validated = $this->validate([
-            'title' => ['nullable', 'string', 'max:45'],
-            'firstname' => ['required', 'string', 'max:255'],
-            'middlename' => ['nullable', 'string', 'max:45'],
-            'lastname' => ['nullable', 'string', 'max:45'],
-            'username' => ['required', 'string', 'max:100', Rule::unique('users', 'username')->ignore($dealer->id)],
-            'email' => ['nullable', 'email', 'max:45', Rule::unique('users', 'email')->ignore($dealer->id)],
-            'mobile' => ['nullable', 'string', 'max:45'],
-            'telephone' => ['nullable', 'string', 'max:45'],
-            'gender' => ['nullable', 'string', 'max:45'],
-            'date_of_birth' => ['nullable', 'date'],
-        ]);
-
-        $dealer->update($validated + [
-            'updated_by' => $adminId,
-        ]);
-
-        $this->loadDealer($dealer->id, 'details');
-        session()->flash('message', 'Dealer details updated successfully.');
-    }
-
     protected function dealerQuery(): Builder
     {
         return User::query()
             ->where('group_id', 3)
+            ->withCount('warranties')
             ->when($this->activeTab === 'pending', function (Builder $query): void {
                 $query->where(function (Builder $pendingQuery): void {
                     $pendingQuery->where('activation', 'pending')
@@ -176,11 +60,14 @@ class Index extends Component
                         ->orWhere('lastname', 'like', $term)
                         ->orWhere('username', 'like', $term)
                         ->orWhere('email', 'like', $term)
-                        ->orWhere('mobile', 'like', $term);
+                        ->orWhere('mobile', 'like', $term)
+                        ->orWhere('business_name', 'like', $term);
                 });
             })
+            ->when($this->dateFrom !== '', fn (Builder $query) => $query->whereDate('created_at', '>=', $this->dateFrom))
+            ->when($this->dateTo !== '', fn (Builder $query) => $query->whereDate('created_at', '<=', $this->dateTo))
             ->orderByRaw('CASE WHEN activation = "pending" THEN 0 WHEN is_active = 1 THEN 1 WHEN activation = "rejected" THEN 2 ELSE 3 END')
-            ->orderByDesc('id');
+            ->orderBy('created_at', $this->sort === 'asc' ? 'asc' : 'desc');
     }
 
     protected function dealerCounts(): array
@@ -210,32 +97,6 @@ class Index extends Component
         ];
     }
 
-    protected function loadDealer(int $dealerId, string $mode = 'details'): void
-    {
-        $dealer = $this->findDealerOrFail($dealerId);
-
-        $this->selectedDealerId = $dealer->id;
-        $this->panelMode = $mode;
-        $this->title = (string) ($dealer->title ?? '');
-        $this->firstname = (string) ($dealer->firstname ?? '');
-        $this->middlename = (string) ($dealer->middlename ?? '');
-        $this->lastname = (string) ($dealer->lastname ?? '');
-        $this->username = (string) ($dealer->username ?? '');
-        $this->email = (string) ($dealer->email ?? '');
-        $this->mobile = (string) ($dealer->mobile ?? '');
-        $this->telephone = (string) ($dealer->telephone ?? '');
-        $this->gender = $dealer->gender;
-        $this->date_of_birth = optional($dealer->date_of_birth)->format('Y-m-d');
-        $this->resetErrorBag();
-    }
-
-    protected function findDealerOrFail(int $dealerId): User
-    {
-        return User::query()
-            ->where('group_id', 3)
-            ->findOrFail($dealerId);
-    }
-
     protected function statusFor(User $dealer): string
     {
         if ($dealer->activation === 'rejected') {
@@ -251,17 +112,10 @@ class Index extends Component
 
     public function render()
     {
-        $dealers = $this->dealerQuery()->get();
-
-        $selectedDealer = $this->selectedDealerId
-            ? $dealers->firstWhere('id', $this->selectedDealerId) ?? $this->findDealerOrFail($this->selectedDealerId)
-            : $dealers->first();
-
         return view('Admin.dealers.index', [
             'admin' => Auth::user(),
-            'dealers' => $dealers,
+            'dealers' => $this->dealerQuery()->get(),
             'counts' => $this->dealerCounts(),
-            'selectedDealer' => $selectedDealer,
             'pageTitle' => 'Dealers',
             'pageSubtitle' => 'approval and management',
             'statusResolver' => fn (User $dealer): string => $this->statusFor($dealer),

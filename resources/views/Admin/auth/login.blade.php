@@ -12,18 +12,19 @@
             --bg: #f1f5f9;
             --surface: rgba(255, 255, 255, 0.72);
             --surface-solid: #ffffff;
-            --border: rgba(148, 163, 184, 0.18);
-            --text-primary: #0f172a;
-            --text-secondary: #334155;
-            --text-muted: #64748b;
-            --shadow: 0 8px 32px rgba(15, 23, 42, 0.06);
-            --shadow-hover: 0 16px 48px rgba(79, 70, 229, 0.15);
-            --glow: 0 0 0 1px rgba(79, 70, 229, 0.12);
+            --border: rgba(107, 114, 128, 0.18);
+            --text-primary: #1f2937;
+            --text-secondary: #374151;
+            --text-muted: #6b7280;
+            --shadow: 0 8px 32px rgba(31, 41, 55, 0.08);
+            --shadow-hover: 0 16px 48px rgba(239, 68, 68, 0.16);
+            --glow: 0 0 0 1px rgba(239, 68, 68, 0.12);
             --radius: 20px;
             --radius-sm: 12px;
-            --primary: #4f46e5;
-            --primary-light: #818cf8;
-            --primary-dark: #4338ca;
+            --primary: #ef4444;
+            --primary-light: #f87171;
+            --primary-dark: #b91c1c;
+            --accent-dark: #3f3f46;
             --success: #10b981;
             --warning: #f59e0b;
             --danger: #ef4444;
@@ -40,8 +41,8 @@
             --text-secondary: #cbd5e1;
             --text-muted: #94a3b8;
             --shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
-            --shadow-hover: 0 16px 48px rgba(79, 70, 229, 0.25);
-            --glow: 0 0 0 1px rgba(79, 70, 229, 0.25);
+            --shadow-hover: 0 16px 48px rgba(239, 68, 68, 0.18);
+            --glow: 0 0 0 1px rgba(239, 68, 68, 0.22);
         }
 
         html {
@@ -87,7 +88,7 @@
             left: 0;
             right: 0;
             height: 3px;
-            background: linear-gradient(90deg, var(--primary), var(--primary-light), var(--primary));
+            background: linear-gradient(90deg, var(--primary), var(--accent-dark), var(--primary));
             background-size: 200% 100%;
             animation: shimmer 4s ease-in-out infinite;
         }
@@ -112,25 +113,32 @@
         }
 
         .login-brand .logo-icon {
-            width: 48px;
+            /* width: 48px; */
             height: 48px;
-            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            background: #fff;
             border-radius: var(--radius-sm);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #fff;
-            font-size: 24px;
             flex-shrink: 0;
-            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+            box-shadow: 0 10px 24px rgba(31, 41, 55, 0.10);
             transition: var(--transition);
+            border: 1px solid rgba(107, 114, 128, 0.16);
+            overflow: hidden;
+        }
+
+        .login-brand .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 6px;
         }
 
         .login-brand .brand-text {
             font-size: 26px;
             font-weight: 800;
             letter-spacing: -0.6px;
-            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            background: linear-gradient(135deg, var(--accent-dark), var(--primary));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -187,7 +195,7 @@
 
         .form-group .input-wrap:focus-within {
             border-color: var(--primary-light);
-            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.08);
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.08);
         }
 
         .form-group .input-wrap i {
@@ -296,7 +304,7 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            box-shadow: 0 4px 16px rgba(79, 70, 229, 0.25);
+            box-shadow: 0 4px 16px rgba(239, 68, 68, 0.24);
             margin-top: 6px;
             position: relative;
             overflow: hidden;
@@ -304,12 +312,12 @@
 
         .login-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 28px rgba(79, 70, 229, 0.35);
+            box-shadow: 0 8px 28px rgba(239, 68, 68, 0.30);
         }
 
         .login-btn:active {
             transform: translateY(0px);
-            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.22);
         }
 
         .theme-toggle-float {
@@ -469,6 +477,7 @@
         }
     </style>
 
+    <link rel="icon" type="image/png" href="{{ asset('logo/paperlogo.png') }}" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
 
@@ -477,14 +486,13 @@
         <div class="login-card">
             <a href="#" class="login-brand">
                 <div class="logo-icon">
-                    <i class="fas fa-bolt"></i>
+                    <img src="{{ asset('logo/paperlogo.png') }}" alt="Paperlam">
                 </div>
-                <span class="brand-text">Warrenty</span>
             </a>
 
             <div class="login-header">
-                <h1>Welcome back</h1>
-                <p>Sign in to your account to continue</p>
+                <h1>Administrator Portal</h1>
+                <p>Secure administrative sign-in</p>
             </div>
 
             <form method="POST" action="{{ route('admin.login.submit') }}" wire:submit.prevent="login" class="login-form" autocomplete="off" novalidate>

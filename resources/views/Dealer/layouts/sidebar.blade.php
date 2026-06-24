@@ -6,9 +6,9 @@
 <aside class="sidebar" id="sidebar">
     <div class="sidebar-brand">
         <div class="logo-icon">
-            <i class="fas fa-shield-heart"></i>
+            <img src="{{ asset('logo/paperlogo.png') }}" alt="Paper LAM">
         </div>
-        <span class="brand-text">WarrantyHub</span>
+        <span class="brand-text">Paper LAM</span>
     </div>
 
     <nav class="sidebar-nav">
@@ -17,27 +17,19 @@
             <i class="fas fa-chart-pie"></i>
             <span>Dashboard</span>
         </a>
-        <a href="{{ route('dealer.warranties.create') }}" class="{{ $currentRoute === 'dealer.warranties.create' ? 'active' : '' }}">
-            <i class="fas fa-file-circle-plus"></i>
-            <span>Register Warranty</span>
-        </a>
         <a href="{{ route('dealer.warranties.index') }}" class="{{ $currentRoute === 'dealer.warranties.index' ? 'active' : '' }}">
             <i class="fas fa-rectangle-list"></i>
             <span>Warranty List</span>
         </a>
-        <a href="{{ route('dealer.profile') }}" class="{{ $currentRoute === 'dealer.profile' ? 'active' : '' }}">
-            <i class="fas fa-id-card"></i>
-            <span>Dealer Profile</span>
-        </a>
     </nav>
 
     <div class="sidebar-footer">
-        <div class="user-card">
+        <a href="{{ route('dealer.profile') }}" class="user-card {{ $currentRoute === 'dealer.profile' ? 'active' : '' }}">
             <img src="{{ $avatarUrl }}" alt="{{ $dealer?->name }}">
             <div class="user-info">
                 <div class="name">{{ $dealer?->name ?? 'Dealer' }}</div>
                 <div class="role">{{ $dealer?->business_name ?: ($dealer?->group_label ?? 'Dealer Portal') }}</div>
             </div>
-        </div>
+        </a>
     </div>
 </aside>

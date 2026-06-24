@@ -49,6 +49,18 @@ class AuthController extends Controller
             ->with('message', 'Login successful.');
     }
 
+    public function logout(Request $request): RedirectResponse
+    {
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()
+            ->route('admin.login')
+            ->with('message', 'You have been logged out.');
+    }
+
     protected function validateLoginField(string $login): void
     {
         if (str_contains($login, '@') && ! filter_var($login, FILTER_VALIDATE_EMAIL)) {

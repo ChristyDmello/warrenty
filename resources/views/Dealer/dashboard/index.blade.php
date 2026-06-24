@@ -1,8 +1,4 @@
 <section class="dashboard-content">
-    @if (session('message'))
-        <div class="flash-card">{{ session('message') }}</div>
-    @endif
-
     <div class="hero-card">
         <div>
             <div class="eyebrow">Dealer Dashboard</div>

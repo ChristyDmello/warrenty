@@ -1,8 +1,4 @@
 <section class="dashboard-content">
-    @if (session('message'))
-        <div class="flash-card">{{ session('message') }}</div>
-    @endif
-
     <div class="hero-card">
         <div class="eyebrow">Employee Dashboard</div>
         <h1>Welcome, {{ $employee->name }}</h1>

@@ -1403,7 +1403,7 @@
     <!-- ============================================================
     HERO BLOCK — "Build the Future"
     ============================================================ -->
-    <section class="hero-block">
+    <section class="hero-block" id="our-story">
         <div class="container">
             <div class="hero-content animate-on-scroll">
                 <div class="badge">
@@ -1492,7 +1492,7 @@
             <div>
                 <h4>Company</h4>
                 <ul>
-                    <li><a href="#">About</a></li>
+                    <li><a href="#our-story">Our Story</a></li>
                     <li><a href="#">Careers</a></li>
                     <li><a href="#">Blog</a></li>
                     <li><a href="#">Press</a></li>

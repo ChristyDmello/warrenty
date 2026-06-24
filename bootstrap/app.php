@@ -4,6 +4,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use App\Http\Middleware\AdminMiddleware;
 use App\Http\Middleware\DealerMiddleware;
 use App\Http\Middleware\EmployeeMiddleware;
@@ -37,6 +38,21 @@ return Application::configure(basePath: dirname(__DIR__))
             }
 
             return '/';
+        });
+
+        $middleware->redirectUsersTo(function (Request $request): string {
+            $user = Auth::user();
+
+            if (! $user) {
+                return '/';
+            }
+
+            return match ((int) $user->group_id) {
+                1 => route('admin.dashboard'),
+                2 => route('employee.dashboard'),
+                3 => route('dealer.dashboard'),
+                default => '/',
+            };
         });
     })
     ->withExceptions(function (Exceptions $exceptions): void {

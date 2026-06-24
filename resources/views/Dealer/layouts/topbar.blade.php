@@ -1,25 +1,32 @@
+@php
+    $currentRoute = request()->route()?->getName();
+    $titleMap = [
+        'dealer.dashboard' => ['Dealer Dashboard', 'overview'],
+        'dealer.warranties.create' => ['Register Warranty', 'new registration'],
+        'dealer.warranties.index' => ['Warranty List', 'manage registrations'],
+        'dealer.warranties.show' => ['Warranty Details', 'record view'],
+        'dealer.profile' => ['Dealer Profile', 'account settings'],
+    ];
+    [$resolvedTitle, $resolvedSubtitle] = $titleMap[$currentRoute] ?? ['Dealer Portal', 'workspace'];
+@endphp
+
 <header class="topbar">
     <div class="topbar-left">
         <button class="toggle-btn" id="sidebarToggle" aria-label="Toggle sidebar">
             <i class="fas fa-bars"></i>
         </button>
-        <div class="page-title">{{ $pageTitle ?? 'Dealer Dashboard' }} <span>/ {{ $pageSubtitle ?? 'overview' }}</span></div>
+        <div class="page-title">{{ $pageTitle ?? $resolvedTitle }} <span>/ {{ $pageSubtitle ?? $resolvedSubtitle }}</span></div>
     </div>
 
     <div class="topbar-right">
-        <div class="search-box">
-            <i class="fas fa-magnifying-glass"></i>
-            <input type="text" value="{{ request('search', '') }}" placeholder="Quick search..." aria-label="Quick search" readonly />
-        </div>
         <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
             <i class="fas fa-moon" id="themeIcon"></i>
         </button>
         <form method="POST" action="{{ route('dealer.logout') }}">
             @csrf
-            <button type="submit" class="logout-btn">
-                Logout
+            <button type="submit" class="logout-btn" aria-label="Logout">
+                <i class="fas fa-right-from-bracket"></i>
             </button>
         </form>
-        <img src="{{ ($dealer ?? auth()->user())?->avatar_path ? Storage::url(($dealer ?? auth()->user())->avatar_path) : 'https://i.pravatar.cc/80?img=' . ((($dealer ?? auth()->id()) ?? 1) % 70 + 1) }}" alt="Avatar" class="avatar" />
     </div>
 </header>

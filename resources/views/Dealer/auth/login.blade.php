@@ -1,10 +1,10 @@
 @extends('Dealer.layouts.auth')
 
 @section('title', 'Dealer Login')
-@section('hero_title', 'Dealer login built for your new home design.')
-@section('hero_text', 'Sign in with your dealer email or username. Only approved dealer accounts can access the portal.')
+@section('hero_title', 'Dealer access for warranty registration and tracking.')
+@section('hero_text', 'Sign in with your registered dealer credentials to submit new warranty records, follow approvals, and manage customer details in one place.')
 @section('heading', 'Sign in as Dealer')
-@section('copy', 'Use the same dealer credentials created during registration. If your account is still under review, you will see a pending approval message.')
+@section('copy', 'Use the same dealer email or username created during registration. If your account is still under review, you will see a pending approval message.')
 
 @section('content')
     @if ($errors->has('login'))
@@ -38,5 +38,5 @@
         <button type="submit" class="submit-btn">Login to Dealer Portal</button>
     </form>
 
-    <p class="switch-text">Need a dealer account? <a href="{{ route('dealer.register') }}">Register here</a></p>
+    <p class="switch-text">Need dealer access? <a href="{{ route('dealer.register') }}">Create a registration request</a></p>
 @endsection

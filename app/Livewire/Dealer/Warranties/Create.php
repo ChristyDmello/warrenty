@@ -71,7 +71,7 @@ class Create extends Component
             'invoice_path' => $invoicePath,
             'invoice_name' => $invoicePath ? basename($invoicePath) : null,
             'notes' => $validated['notes'] ?: null,
-            'status' => now()->parse($validated['warranty_end_date'])->isPast() ? 'expired' : 'active',
+            'status' => 'pending',
         ]);
 
         session()->flash('message', 'Warranty registered successfully. Warranty ID: ' . $warrantyId);
